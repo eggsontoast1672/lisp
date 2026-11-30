@@ -3,12 +3,14 @@ type token =
   | ParenRight
   | Symbol of string
   | Number of string
+  | Unexpected of char
 
 let token_to_string = function
   | ParenLeft -> "'('"
   | ParenRight -> "')'"
   | Symbol symbol -> "<symbol '" ^ symbol ^ "'>"
   | Number number -> "<number '" ^ number ^ "'>"
+  | Unexpected c -> "error: unexpected character '" ^ String.of_char c ^ "'"
 
 let is_ident_start c =
   let extended_ident_chars = "!$%&*+-./:<=>?@^_~" in
@@ -34,12 +36,12 @@ let tokenize_next source =
   (* TODO: Using cut_first followed by a combination of is_empty and get is probably redundant. *)
   let (first, rest) = String.cut_first 1 (String.trim source) in
   if String.is_empty first then (None, rest) else
-  match String.get first 1 with
+  match String.get first 0 with
   | '(' -> (Some ParenLeft, rest)
   | ')' -> (Some ParenRight, rest)
-  | c when Char.Ascii.is_letter c -> tokenize_symbol c rest
+  | c when is_ident_start c -> tokenize_symbol c rest
   | c when Char.Ascii.is_digit c -> tokenize_number c rest
-  | _ -> raise Exit
+  | c -> (Some (Unexpected c), rest)
 
 (** Convert a string of source code into tokens. *)
 let rec tokenize source =
