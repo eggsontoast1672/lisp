@@ -11,6 +11,8 @@ let eval_and_print line =
   | Error err -> print_error err
 
 let rec start_repl () =
+  print_string "shopping-lisp> ";
+  flush stdout;
   match In_channel.input_line stdin with
   | Some line -> eval_and_print line; start_repl ()
   | None -> ()
