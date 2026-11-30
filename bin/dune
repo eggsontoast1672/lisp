@@ -1,0 +1,4 @@
+(executable
+ (public_name shopping-list)
+ (name main)
+ (libraries shopping_list))
