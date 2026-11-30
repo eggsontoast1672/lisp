@@ -14,7 +14,7 @@
  (name shopping-lisp)
  (synopsis "A short synopsis")
  (description "A longer description")
- (depends ocaml)
+ (depends (ocaml (>= "5.4.1")))
  (tags
   ("add topics" "to describe" your project)))
 

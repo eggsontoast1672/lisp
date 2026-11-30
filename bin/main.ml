@@ -1,8 +1,13 @@
+open Shopping_lisp
+
 (* TODO: Make this function actually evaluate the source string. In other words, write the entire
    lisp interpreter. *)
-let eval source = Ok source
+let eval source = Ok (Lexing.tokenize source)
 
-let print_value value = print_endline value
+let print_value value =
+  let print_token token = print_endline (Lexing.token_to_string token) in
+  List.iter print_token value
+
 let print_error _err = ()
 
 let eval_and_print line =
