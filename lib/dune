@@ -1,2 +1,2 @@
 (library
- (name shopping_list))
+ (name shopping_lisp))

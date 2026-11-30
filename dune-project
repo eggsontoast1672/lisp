@@ -1,22 +1,17 @@
 (lang dune 3.25)
 
-(name shopping-list)
+(name shopping-lisp)
 
 (generate_opam_files true)
 
-(source
- (github username/reponame))
-
-(authors "Author Name <author@example.com>")
-
-(maintainers "Maintainer Name <maintainer@example.com>")
-
+(source (github eggsontoast1672/shopping-lisp))
+(authors "Paul Zupan <paul.zupan.13@gmail.com>")
+(maintainers "Paul Zupan <paul.zupan.13@gmail.com>")
 (license LICENSE)
-
-(documentation https://url/to/documentation)
+; (documentation https://url/to/documentation)
 
 (package
- (name shopping-list)
+ (name shopping-lisp)
  (synopsis "A short synopsis")
  (description "A longer description")
  (depends ocaml)

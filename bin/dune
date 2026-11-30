@@ -1,4 +1,4 @@
 (executable
- (public_name shopping-list)
+ (public_name shopping-lisp)
  (name main)
- (libraries shopping_list))
+ (libraries shopping_lisp))
